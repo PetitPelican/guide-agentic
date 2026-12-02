@@ -1,0 +1,81 @@
+/* Direction B « Le parcours » */
+.frise{position:sticky;top:56px;z-index:15;background:var(--panel);border-bottom:1px solid var(--line)}
+.frise ol{list-style:none;margin:0 auto;padding:9px 20px;max-width:1240px;display:flex;justify-content:space-between;gap:4px;overflow-x:auto;scrollbar-width:none}
+.frise li{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border-radius:99px;font:500 13px var(--sans);color:var(--ink-2);white-space:nowrap;flex:none}
+.frise li i{width:22px;height:22px;border-radius:50%;border:1.2px solid var(--edge);display:grid;place-items:center;font:700 11px var(--mono);font-style:normal;background:var(--panel);color:var(--ink)}
+.frise li i svg{width:12px;height:12px}
+.frise li.lu{color:var(--ink-3)} .frise li.lu i{background:var(--ok-soft);color:var(--ok)}
+.frise li.ici{background:var(--accent-soft);color:var(--ink);font-weight:600} .frise li.ici i{background:var(--accent);color:var(--on-accent)}
+.ouv-b{padding:34px 34px 22px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ouv-b h1{font:800 50px/1.08 var(--mono);letter-spacing:-.03em;margin-top:14px}
+.ouv-b h1 em{font-style:normal;background:var(--accent-soft);padding:0 8px;border-radius:6px}
+.ouv-b .chapo{font-size:17px;color:var(--ink-2);margin-top:14px;max-width:560px}
+.ouv-b .actions{display:flex;gap:12px;margin-top:22px;justify-content:center}
+.ouv-scene{width:100%;margin-top:22px;background:var(--sunk);border-radius:10px;padding:10px 10px 14px}
+.ouv-scene .scene{max-width:600px;margin:0 auto}
+.ouv-legende{list-style:none;margin:6px 0 0;padding:0;display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+.ouv-legende li{display:flex;align-items:center;gap:8px;font:600 13.5px var(--sans)}
+.ouv-legende b{width:22px;height:22px;border-radius:50%;background:var(--panel);border:1.2px solid var(--edge);display:grid;place-items:center;font:700 11px var(--mono)}
+/* une partie = une planche */
+.pl{padding:24px 26px 26px;display:flex;flex-direction:column;gap:18px}
+.pl-tete{display:flex;align-items:flex-start;gap:18px}
+.pl-n{font:800 46px/1 var(--mono);letter-spacing:-.04em;color:var(--accent)}
+.pl-tete h2{font:800 26px/1.15 var(--mono);letter-spacing:-.02em}
+.pl-tete p{color:var(--ink-2);font-size:15px;margin-top:4px}
+.trois-b{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--panel-2);border-radius:10px}
+.trois-b div{padding:16px 18px}
+.trois-b div+div{border-left:1px dashed var(--line)}
+.trois-b h3{font:800 16px var(--mono)} .trois-b p{color:var(--ink-2);font-size:14px;margin-top:4px}
+/* le projet guidé : cinq cartes côte à côte */
+.fil-b{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.et-b{overflow:hidden;display:flex;flex-direction:column;background:var(--panel)}
+.et-sc{background:var(--sunk);position:relative;padding:8px 0 2px}
+.et-sc .scene{width:100%;max-width:190px;margin:0 auto}
+.et-num{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);border:1.3px solid var(--edge);display:grid;place-items:center;font:700 12px var(--mono);box-shadow:2px 2px 0 var(--edge)}
+.et-corps{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.et-corps h3{font:800 15.5px/1.25 var(--mono);letter-spacing:-.01em}
+.et-corps>p{color:var(--ink-2);font-size:13.5px}
+.bulle-b{margin-top:auto;background:var(--accent-soft);border-radius:14px 14px 4px 14px;padding:10px 12px 11px;font:500 13.5px/1.45 var(--sans);color:var(--ink)}
+.bulle-b span{display:block;font:600 11px var(--mono);color:var(--ink-2);margin-bottom:4px}
+.bulle-b.vue{background:var(--panel-2);border-radius:14px}
+.bulle-b.large{font-size:15.5px;padding:14px 18px;max-width:720px;align-self:flex-end}
+/* les services : un tableau qu'on compare */
+.services-b{width:100%;border-collapse:collapse}
+.services-b th{text-align:left;font:600 11.5px var(--mono);color:var(--ink-3);padding:0 12px 8px;border-bottom:1px solid var(--line)}
+.services-b td{padding:10px 12px;border-bottom:1px dashed var(--line);vertical-align:middle;font-size:14px}
+.services-b tr:last-child td{border-bottom:0}
+.sv-n{display:flex;align-items:center;gap:14px}
+.sv-n .scene{width:84px;flex:none;background:var(--sunk);border-radius:9px}
+.sv-n div{display:flex;flex-direction:column;gap:2px}
+.sv-n b{font:800 16px var(--mono);letter-spacing:-.01em} .sv-n span{color:var(--ink-2);font-size:13.5px}
+.sv-q{color:var(--ink);width:30%}
+.sv-p{width:20%;white-space:nowrap} .sv-p b{display:block;font:800 19px var(--mono);letter-spacing:-.02em} .sv-p span{font-size:12.5px;color:var(--ink-2);white-space:normal}
+.sv-note{font:500 12px var(--mono);color:var(--ink-3)}
+.regles-b{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.regles-b div{background:var(--panel-2);border-radius:10px;padding:16px}
+.regles-b span{font:800 28px var(--mono);color:var(--accent)}
+.regles-b h3{font:800 15px var(--mono);margin-top:6px} .regles-b p{color:var(--ink-2);font-size:13.5px;margin-top:4px}
+.pl .liste{border:0;padding:0;background:none}
+.pl .dns{border:0;background:var(--panel-2);border-radius:10px}
+.loin{margin-top:8px}
+@media (max-width:820px){
+  .frise{top:52px} .frise ol{padding:8px 12px;justify-content:flex-start}
+  .ouv-b{padding:22px 16px 16px}
+  .ouv-b h1{font-size:31px}
+  .ouv-b .actions{flex-direction:column;width:100%}
+  .ouv-scene .scene{display:none}
+  .ouv-scene{padding:12px}
+  .ouv-legende{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+  .pl{padding:18px 14px 18px;gap:14px}
+  .pl-tete{gap:12px} .pl-n{font-size:34px} .pl-tete h2{font-size:20px} .pl-tete p{font-size:14px}
+  .trois-b{grid-template-columns:1fr} .trois-b div+div{border-left:0;border-top:1px dashed var(--line)}
+  .fil-b{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 6px;gap:10px}
+  .et-b{flex:0 0 82%;scroll-snap-align:start}
+  .services-b thead{display:none}
+  .services-b tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .services-b td{padding:0;border:0}
+  .sv-n{grid-column:1/-1} .sv-n .scene{width:64px}
+  .sv-q{width:auto;font-size:13.5px;color:var(--ink-2)} .sv-p{width:auto;text-align:right}
+  .regles-b{grid-template-columns:1fr 1fr}
+  .bulle-b.large{font-size:14.5px}
+}

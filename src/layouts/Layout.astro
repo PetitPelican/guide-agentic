@@ -1,62 +1,53 @@
 ---
-import '../styles/global.css';
+// Le guide du vibe codeur dans la DA de clawds.fr (prescription du Designer, 02/12/2026).
+// Même base que profils.bymaxi.me et harnais.bymaxi.me : jetons de clawds.fr, clair à l'ouverture,
+// sombre au bouton, bibliothèque isométrique recopiée telle quelle (public/clawds/iso.js).
+import '../clawds/clawds.css';
+import '../clawds/vibe-blocs.css';
+import '../clawds/vibe-b.css';
+import '../clawds/vibe-b2.css';
+import '../clawds/vibe-page.css';
+import { motPixels, I } from '../clawds/clawds.js';
+
+const titre = 'Le guide du vibe codeur — by Maxime';
+const description = 'Coder avec une IA, sans savoir coder : démarrer avec l’app Claude, un premier site de bout en bout, la mise en ligne, la sécurité. Pour débutants.';
+const github = 'https://github.com/PetitPelican/guide-agentic';
 ---
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guide du Vibe Codeur</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titre}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href="https://vibe.bymaxi.me" />
+  <meta property="og:title" content={titre} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content="https://vibe.bymaxi.me" />
+  <link rel="icon" href="https://bymaxi.me/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-</head>
-<body class="gradient-bg min-h-screen text-white">
-
-  <div class="hero-glow fixed inset-0 pointer-events-none"></div>
-
-  <slot />
-
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" />
   <script is:inline>
-    function toggleAccordion(toggle) {
-      const body = toggle.nextElementSibling;
-      if (!body || !body.classList.contains('accordion-body')) return;
-      const isCollapsed = body.classList.contains('collapsed');
-      body.classList.toggle('collapsed', !isCollapsed);
-      toggle.classList.toggle('collapsed', !isCollapsed);
-    }
-
-    // Sommaire flottant — suivi du scroll
+    // Clair à l'ouverture quel que soit le système ; sombre si le visiteur l'a choisi au bouton
+    // (ou ?theme=dark, pour les captures).
     (function () {
-      const ids = ['nav-demarrer','nav-vscode','nav-github','nav-frontend','nav-backend','nav-stripe','nav-services','nav-recap','nav-pratiques','nav-securite'];
-      const items = {};
-      ids.forEach(function(id) {
-        items[id] = document.querySelector('[data-target="' + id + '"]');
-      });
-
-      function setActive(id) {
-        Object.values(items).forEach(function(a) { if (a) a.classList.remove('active'); });
-        if (items[id]) items[id].classList.add('active');
-      }
-
-      const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(e) { if (e.isIntersecting) setActive(e.target.id); });
-      }, { rootMargin: '-15% 0px -65% 0px' });
-
-      ids.forEach(function(id) {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
-      });
-
-      const sideNav = document.getElementById('side-nav');
-      const header = document.querySelector('header');
-      if (sideNav && header) {
-        const navObserver = new IntersectionObserver(function(entries) {
-          if (entries[0]) sideNav.style.opacity = entries[0].isIntersecting ? '0' : '1';
-        }, { threshold: 0.1 });
-        navObserver.observe(header);
-      }
+      var t = new URLSearchParams(location.search).get('theme');
+      try { t = t || localStorage.getItem('clawds-theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
     })();
   </script>
-
+  <script is:inline src="/clawds/iso.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="marque" href="https://bymaxi.me" aria-label="by Maxime, retour à bymaxi.me" set:html={motPixels('VIBE')} />
+    <span class="who">by Maxime · le guide du vibe codeur</span>
+    <span class="sp"></span>
+    <a class="btn retour" href="https://bymaxi.me"><Fragment set:html={I.retour} /><span>bymaxi.me</span></a>
+    <a class="btn icon" href={github} aria-label="Le dépôt du guide sur GitHub"><Fragment set:html={I.github} /></a>
+    <button class="btn icon" type="button" aria-label="Changer de thème" data-theme-bouton><Fragment set:html={I.theme} /></button>
+  </header>
+  <slot />
 </body>
 </html>
